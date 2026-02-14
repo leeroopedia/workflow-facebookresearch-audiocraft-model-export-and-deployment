@@ -1,0 +1,33 @@
+# Default configuration for AudioCraft model export and deployment.
+#
+# These values match the conventions used by AudioCraft's model loaders.
+# See: audiocraft/models/loaders.py
+
+# Export filenames expected by the loader
+filenames:
+  lm: "state_dict.bin"
+  compression: "compression_state_dict.bin"
+
+# Common pretrained compression models
+compression_models:
+  - "facebook/encodec_32khz"    # Standard MusicGen tokenizer (32kHz mono)
+  - "facebook/encodec_24khz"    # General audio tokenizer (24kHz)
+  - "dac_44khz"                 # Descript Audio Codec (44.1kHz)
+  - "dac_24khz"                 # Descript Audio Codec (24kHz)
+
+# Validation defaults
+validation:
+  test_description: "a calm piano melody with soft strings"
+  duration: 3.0
+  device: null  # auto-detect
+
+# Fine-tuning checkpoint format
+finetuning:
+  # Keys expected in a continue_from checkpoint
+  checkpoint_keys:
+    - "best_state"
+    - "xp.cfg"
+  # Mono model: n_q = 4 codebooks
+  # Stereo model: n_q = 8 codebooks (interleaved left/right)
+  mono_n_q: 4
+  stereo_n_q: 8
